@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import ".."
 
@@ -31,45 +32,66 @@ RowLayout {
             Greeter.focusRequested();
         }
 
-        // Sessions, growing up (or down) from the pill
-        Rectangle {
+        // Sessions, growing up (or down) from the pill. A Popup (the
+        // window's overlay), not a child drawn outside the pill: Qt 6.11
+        // skips pointer delivery to children outside their parent's bounds
+        // when it misjudges them (QTBUG-140340's optimization), so clicks
+        // on the rows fell through
+        Popup {
             id: list
 
-            anchors.left: parent.left
-            anchors.bottom: root.opensDown ? undefined : parent.top
-            anchors.bottomMargin: Tokens.spacing
-            anchors.top: root.opensDown ? parent.bottom : undefined
-            anchors.topMargin: Tokens.spacing
-            width: Math.max(parent.width, column.implicitWidth + Tokens.padding * 2)
-            height: column.implicitHeight + Tokens.padding * 2
-            radius: Tokens.radiusLarge
-            color: Tokens.cardColor
-            border.width: 1
-            border.color: Tokens.cardBorderColor
-            transformOrigin: root.opensDown ? Item.TopLeft : Item.BottomLeft
-            visible: opacity > 0
-            opacity: Greeter.sessionsOpen ? 1 : 0
-            scale: Greeter.sessionsOpen ? 1 : Tokens.animPopupFromScale
+            x: 0
+            y: root.opensDown ? sessionPill.height + Tokens.spacing : -height - Tokens.spacing
+            width: Math.max(sessionPill.width, column.implicitWidth + Tokens.padding * 2)
+            padding: Tokens.padding
+            // Keys stay with Main's hidden input; Main closes the list
+            focus: false
+            closePolicy: Popup.NoAutoClose
+            visible: Greeter.sessionsOpen
+            transformOrigin: root.opensDown ? Popup.TopLeft : Popup.BottomLeft
 
-            Behavior on opacity {
+            enter: Transition {
                 NumberAnimation {
+                    property: "opacity"
+                    from: 0
+                    to: 1
                     duration: Tokens.animDuration
                     easing.type: Easing.OutCubic
                 }
-            }
-
-            Behavior on scale {
                 NumberAnimation {
+                    property: "scale"
+                    from: Tokens.animPopupFromScale
+                    to: 1
                     duration: Tokens.animDurationLong
                     easing.type: Tokens.animPopupEasing
                 }
             }
 
-            ColumnLayout {
+            exit: Transition {
+                NumberAnimation {
+                    property: "opacity"
+                    to: 0
+                    duration: Tokens.animDuration
+                    easing.type: Easing.OutCubic
+                }
+                NumberAnimation {
+                    property: "scale"
+                    to: Tokens.animPopupFromScale
+                    duration: Tokens.animDurationLong
+                    easing.type: Tokens.animPopupEasing
+                }
+            }
+
+            background: Rectangle {
+                radius: Tokens.radiusLarge
+                color: Tokens.cardColor
+                border.width: 1
+                border.color: Tokens.cardBorderColor
+            }
+
+            contentItem: ColumnLayout {
                 id: column
 
-                anchors.fill: parent
-                anchors.margins: Tokens.padding
                 spacing: 0
 
                 Repeater {
