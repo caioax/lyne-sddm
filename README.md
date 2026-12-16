@@ -15,7 +15,8 @@ password pill and animations.
 - Clock and date over the blurred wallpaper
 - Avatar, user switcher and session picker
 - Password field with animated error and a Caps Lock warning
-- Suspend, reboot and shut down, with a cancellable countdown
+- Suspend, reboot and shut down, with a cancellable countdown and a
+  tooltip naming each button and its key
 - Light and dark palettes
 - Works standalone (Tokyo Night by default) and follows the lyne-dots theme
   once synced

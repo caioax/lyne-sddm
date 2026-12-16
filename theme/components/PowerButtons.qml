@@ -136,6 +136,16 @@ ColumnLayout {
                 Greeter.focusRequested();
             }
         }
+
+        // The action and its key
+        Tip {
+            shown: mouse.containsMouse
+            text: button.modelData.label + ({
+                    suspend: " (F10)",
+                    reboot: " (F11)",
+                    shutdown: " (F12)"
+                }[button.modelData.id] ?? "")
+        }
     }
 
     // A line with the action's box, its label and the seconds while it
