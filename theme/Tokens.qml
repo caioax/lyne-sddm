@@ -98,6 +98,9 @@ QtObject {
     readonly property var locale: Qt.locale(_string("locale"))
     readonly property int powerCountdown: _int("powerCountdown")
     readonly property bool testMode: _string("testMode") === "true"
+    // The "Log in with Howdy" pill: only when the sddm PAM stack runs
+    // pam_howdy.so (see README)
+    readonly property bool howdy: _string("howdy") === "true"
 
     // ========================================================================
     // DERIVED SIZES (lyne-dots lock screen; "center" unless noted)

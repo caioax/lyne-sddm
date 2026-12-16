@@ -269,6 +269,82 @@ ColumnLayout {
         }
     }
 
+    // Face login (the lyne-dots lock screen's Howdy pill): an empty-password
+    // login that pam_howdy answers. Only with the `howdy` token
+    Rectangle {
+        id: face
+
+        readonly property bool busy: Greeter.authenticating && Greeter.faceLogin
+
+        visible: Tokens.howdy
+        Layout.alignment: Qt.AlignHCenter
+        implicitWidth: faceRow.implicitWidth + implicitHeight * 1.2
+        implicitHeight: Tokens.fontSizeNormal * 2.8
+        radius: height / 2
+        // The hover look also while Howdy scans (1-2 s), so the click shows
+        color: faceMouse.containsMouse || busy ? Tokens.cardHoverColor : Tokens.cardColor
+        border.width: 1
+        border.color: Qt.alpha(Tokens.accentColor, busy || faceMouse.containsMouse ? 0.8 : 0.45)
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Tokens.animDurationShort
+            }
+        }
+
+        Row {
+            id: faceRow
+
+            readonly property color tint: face.busy || faceMouse.containsMouse ? Tokens.accentColor : Tokens.subtextColor
+
+            anchors.centerIn: parent
+            spacing: Tokens.padding
+
+            // nf-md-lock_open, a spinner while the camera looks
+            Item {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Tokens.fontSizeNormal
+                height: width
+
+                Text {
+                    anchors.centerIn: parent
+                    visible: !face.busy
+                    text: "\u{f033e}"
+                    font.family: Tokens.font
+                    font.pixelSize: Tokens.fontSizeNormal
+                    color: faceRow.tint
+                }
+
+                Spinner {
+                    anchors.centerIn: parent
+                    running: face.busy
+                    size: Tokens.fontSizeNormal
+                    color: faceRow.tint
+                }
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: face.busy ? qsTr("Looking for your face…") : qsTr("Log in with Howdy")
+                font.family: Tokens.font
+                font.pixelSize: Tokens.fontSizeSmall
+                color: faceRow.tint
+            }
+        }
+
+        MouseArea {
+            id: faceMouse
+
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: face.busy ? Qt.ArrowCursor : Qt.PointingHandCursor
+            onClicked: {
+                Greeter.loginFace();
+                Greeter.focusRequested();
+            }
+        }
+    }
+
     // Caps Lock and the last error
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
