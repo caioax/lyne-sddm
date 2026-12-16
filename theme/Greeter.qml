@@ -133,6 +133,19 @@ Item {
     }
 
     // ========================================================================
+    // ON-SCREEN KEYBOARD
+    // ========================================================================
+    // Main sets `keyboardAvailable` once the panel works (SDDM's
+    // InputMethod=qtvirtualkeyboard); the keyboard button and F3 toggle it
+    property bool keyboardAvailable: false
+    property bool keyboardOpen: false
+
+    function toggleKeyboard(): void {
+        if (keyboardAvailable)
+            keyboardOpen = !keyboardOpen;
+    }
+
+    // ========================================================================
     // CAPS LOCK
     // ========================================================================
     // keyboard.capsLock works under X11; on Wayland (and in test mode) it
