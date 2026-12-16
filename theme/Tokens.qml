@@ -111,6 +111,7 @@ QtObject {
     readonly property real powerBoxSize: fontSizeIcon * 2.6
     readonly property real powerRowBoxSize: fontSizeIcon * 1.8
     readonly property real edgeMargin: spacing * 4
+    readonly property real keyboardWidth: fontSizeNormal * 64
 
     // "cards" template: three glass cards side by side
     readonly property real cardsClockSize: fontSizeIconLarge * 3.5

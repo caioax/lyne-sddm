@@ -25,6 +25,18 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
         spacing: 0
 
+        // The on-screen keyboard toggle, first in the row
+        PowerButton {
+            visible: Greeter.keyboardAvailable
+            modelData: ({
+                    id: "keyboard",
+                    label: Greeter.keyboardOpen ? qsTr("Hide keyboard (F3)") : qsTr("Show keyboard (F3)"),
+                    glyph: "\u{f030c}",
+                    tone: "accent",
+                    toggle: true
+                })
+        }
+
         Repeater {
             model: root.rows ? [] : Greeter.actions
 
@@ -36,6 +48,18 @@ ColumnLayout {
         visible: root.rows
         Layout.fillWidth: true
         spacing: 0
+
+        PowerRow {
+            Layout.fillWidth: true
+            visible: Greeter.keyboardAvailable
+            modelData: ({
+                    id: "keyboard",
+                    label: Greeter.keyboardOpen ? qsTr("Hide keyboard") : qsTr("Show keyboard"),
+                    glyph: "\u{f030c}",
+                    tone: "accent",
+                    toggle: true
+                })
+        }
 
         Repeater {
             model: root.rows ? Greeter.actions : []
@@ -63,7 +87,8 @@ ColumnLayout {
         id: button
 
         required property var modelData
-        readonly property bool selected: Greeter.selectedId === modelData.id
+        // The keyboard toggle lights up while open; power actions when picked
+        readonly property bool selected: modelData.toggle ? Greeter.keyboardOpen : Greeter.selectedId === modelData.id
         readonly property bool pending: Greeter.pendingId === modelData.id
         readonly property color tone: modelData.tone === "error" ? Tokens.errorColor : modelData.tone === "warning" ? Tokens.warningColor : Tokens.accentColor
         // Room around the box for the countdown ring
@@ -132,7 +157,10 @@ ColumnLayout {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: {
-                Greeter.powerClicked(button.modelData.id);
+                if (button.modelData.toggle)
+                    Greeter.toggleKeyboard();
+                else
+                    Greeter.powerClicked(button.modelData.id);
                 Greeter.focusRequested();
             }
         }
@@ -154,7 +182,7 @@ ColumnLayout {
         id: line
 
         required property var modelData
-        readonly property bool selected: Greeter.selectedId === modelData.id
+        readonly property bool selected: modelData.toggle ? Greeter.keyboardOpen : Greeter.selectedId === modelData.id
         readonly property bool pending: Greeter.pendingId === modelData.id
         readonly property color tone: modelData.tone === "error" ? Tokens.errorColor : modelData.tone === "warning" ? Tokens.warningColor : Tokens.accentColor
         readonly property real ringGap: Tokens.padding / 2
@@ -259,7 +287,10 @@ ColumnLayout {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: {
-                Greeter.powerClicked(line.modelData.id);
+                if (line.modelData.toggle)
+                    Greeter.toggleKeyboard();
+                else
+                    Greeter.powerClicked(line.modelData.id);
                 Greeter.focusRequested();
             }
         }

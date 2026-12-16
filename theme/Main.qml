@@ -96,6 +96,26 @@ Item {
         }
     }
 
+    // On-screen keyboard (primary screen). Without Qt Virtual Keyboard the
+    // loader fails quietly and the keyboard button stays hidden
+    Loader {
+        id: osk
+
+        anchors.fill: parent
+        active: primaryScreen
+        source: "components/Keyboard.qml"
+    }
+
+    // Available once the panel takes input: only with SDDM's
+    // InputMethod=qtvirtualkeyboard (its default)
+    Binding {
+        target: Greeter
+        property: "keyboardAvailable"
+        value: true
+        when: osk.status === Loader.Ready && osk.item.active
+        restoreMode: Binding.RestoreNone
+    }
+
     // Takes every key; the field above only draws Greeter.buffer
     TextInput {
         id: input
@@ -141,6 +161,9 @@ Item {
                 break;
             case Qt.Key_F2:
                 Greeter.cycleUser(1);
+                break;
+            case Qt.Key_F3:
+                Greeter.toggleKeyboard();
                 break;
             case Qt.Key_F10:
             case Qt.Key_F11:
