@@ -16,6 +16,7 @@ password pill and animations.
 - Avatar, user switcher and session picker
 - Password field with animated error and a Caps Lock warning
 - Suspend, reboot and shut down, with a cancellable countdown
+- Optional face login with Howdy
 - Light and dark palettes
 - Works standalone (Tokyo Night by default) and follows the lyne-dots theme
   once synced
@@ -147,6 +148,14 @@ The layout is the `layout` key (`center`, `cards`, `wallpaper`, `split`,
 [General]
 layout=cards
 ```
+
+### Face login (Howdy)
+
+`howdy=true` in `theme.conf.user` shows a "Log in with Howdy" pill under the
+password. It logs in with an empty password, so the sddm PAM stack must run
+`pam_howdy.so` for an empty password and skip it for a typed one (or every
+password login turns the camera on first). Leave it off otherwise: the pill
+would only fail.
 
 ### Without lyne-dots
 
