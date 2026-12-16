@@ -75,21 +75,41 @@ Item {
     // Asks the hidden input to take the keyboard back
     signal focusRequested
 
+    // The current login is a face scan (an empty password for PAM)
+    property bool faceLogin: false
+
     function login(): void {
         if (authenticating || succeeded || !user)
             return;
         authenticating = true;
         failed = false;
+        faceLogin = false;
         if (Tokens.testMode)
             fakeLogin.restart();
         else
             sddm.login(user.name, buffer, sessionIndex);
     }
 
+    // Face login (the Howdy pill): an empty password. pam_howdy runs first
+    // in the sddm PAM stack, so it looks; the password modules then fail
+    function loginFace(): void {
+        if (authenticating || succeeded || !user || !Tokens.howdy)
+            return;
+        buffer = "";
+        authenticating = true;
+        failed = false;
+        faceLogin = true;
+        if (Tokens.testMode)
+            fakeLogin.restart();
+        else
+            sddm.login(user.name, "", sessionIndex);
+    }
+
     function _fail(message: string): void {
         authenticating = false;
         attempts++;
-        failMessage = message !== "" ? message : qsTr("Wrong password");
+        failMessage = message !== "" ? message : faceLogin ? qsTr("Face not recognized") : qsTr("Wrong password");
+        faceLogin = false;
         buffer = "";
         // Re-set so the shake runs again on a repeated failure
         failed = false;

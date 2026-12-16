@@ -19,6 +19,7 @@ password pill and animations.
   tooltip naming each button and its key
 - On-screen keyboard (button or F3), for a broken key or a layout that
   doesn't match the keys
+- Optional face login with Howdy
 - Light and dark palettes
 - Works standalone (Tokyo Night by default) and follows the lyne-dots theme
   once synced
@@ -168,6 +169,14 @@ GreeterEnvironment=QT_VIRTUALKEYBOARD_DESKTOP_DISABLE=1
 `GreeterEnvironment` line, Qt also opens its own full-screen keyboard
 window on top of the theme. With `InputMethod=` empty the button stays
 hidden.
+
+### Face login (Howdy)
+
+`howdy=true` in `theme.conf.user` shows a "Log in with Howdy" pill under the
+password. It logs in with an empty password, so the sddm PAM stack must run
+`pam_howdy.so` for an empty password and skip it for a typed one (or every
+password login turns the camera on first). Leave it off otherwise: the pill
+would only fail.
 
 ### Without lyne-dots
 
