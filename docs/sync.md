@@ -85,6 +85,10 @@ layout=center
 - **layout**: the `sddm.layout` value of the lyne-dots state (its own
   control in Settings › Theme › Login screen, apart from the lock screen's
   `lock.style`). See [Layouts](#layouts).
+- **howdy**: `true` shows the "Log in with Howdy" pill (any other value or
+  none: hidden). Written only when the lock's face unlock is on and the
+  sddm PAM stack runs `pam_howdy.so`: the theme checks neither, and
+  without them every click fails (README, Face login).
 - **dataDir** is never written: it belongs to `theme.conf`.
 - Any other token of `theme.conf` can be overridden the same way. Quote
   values that contain a comma (`dateFormat="dddd, d MMMM"`), or SDDM reads

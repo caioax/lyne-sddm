@@ -178,6 +178,24 @@ password. It logs in with an empty password, so the sddm PAM stack must run
 password login turns the camera on first). Leave it off otherwise: the pill
 would only fail.
 
+For example, at the top of the `auth` lines in `/etc/pam.d/sddm`, with the
+file's own `auth include ...` line turned into the `substack` below
+(`system-login` on Arch, `password-auth` on Fedora):
+
+```
+auth [success=ignore default=1] pam_exec.so quiet expose_authtok /usr/bin/cmp -s /dev/null -
+auth [success=1 default=ignore] pam_howdy.so
+auth substack system-login
+```
+
+The first line skips Howdy when a password was typed; a recognized face
+skips the password stack. It must be `substack`, not `include`: the skip
+counts PAM lines, and an included file counts line by line.
+
+A face that isn't recognized reaches the password stack with an empty
+password, so it counts as a failed login for `pam_faillock` (by default,
+3 in a row lock the account for a while, password included).
+
 ### Without lyne-dots
 
 `lyne-sddm` (or `./install.sh` from a clone) sets the look for you, no

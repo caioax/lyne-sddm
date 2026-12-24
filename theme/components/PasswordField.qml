@@ -278,6 +278,7 @@ ColumnLayout {
 
         visible: Tokens.howdy
         Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: Tokens.spacing
         implicitWidth: faceRow.implicitWidth + implicitHeight * 1.2
         implicitHeight: Tokens.fontSizeNormal * 2.8
         radius: height / 2
