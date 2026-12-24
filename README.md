@@ -4,6 +4,8 @@ An SDDM theme for [lyne-dots](https://github.com/caioax/lyne-dots): the login
 screen as a sibling of the Quickshell lock screen, with the same clock, fonts,
 password pill and animations.
 
+![The center layout with the Tokyo Night palette](https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/center.webp)
+
 ## Features
 
 - Eight layouts: three from the lock screen's templates, `center` (clock
@@ -23,6 +25,26 @@ password pill and animations.
 - Light and dark palettes
 - Works standalone (Tokyo Night by default) and follows the lyne-dots theme
   once synced
+
+## Screenshots
+
+Each layout with one of the presets (`lyne-sddm --preset`) and a wallpaper
+of its own:
+
+<table>
+  <tr>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/center.webp" alt="The center layout, Tokyo Night"><br><sub><code>center</code> · Tokyo Night</sub></td>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/cards.webp" alt="The cards layout, Catppuccin Mocha"><br><sub><code>cards</code> · Catppuccin Mocha</sub></td>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/wallpaper.webp" alt="The wallpaper layout, Nord"><br><sub><code>wallpaper</code> · Nord</sub></td>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/split.webp" alt="The split layout, Rosé Pine"><br><sub><code>split</code> · Rosé Pine</sub></td>
+  </tr>
+  <tr>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/focus.webp" alt="The focus layout, Mono"><br><sub><code>focus</code> · Mono</sub></td>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/corner.webp" alt="The corner layout, Dracula"><br><sub><code>corner</code> · Dracula</sub></td>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/stacked.webp" alt="The stacked layout, Catppuccin Latte"><br><sub><code>stacked</code> · Catppuccin Latte</sub></td>
+    <td width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-sddm/media/readme/layouts/panel.webp" alt="The panel layout, Gruvbox Light"><br><sub><code>panel</code> · Gruvbox Light</sub></td>
+  </tr>
+</table>
 
 ## Requirements
 
