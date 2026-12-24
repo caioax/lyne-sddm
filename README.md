@@ -239,6 +239,10 @@ options refuse to touch it; with the sync off, lyne-dots leaves your choices
 alone. `./test.sh -c theme/presets/nord.conf` previews a preset without
 changing anything.
 
+## Support
+
+If lyne-sddm is useful to you, you can support it on [GitHub Sponsors](https://github.com/sponsors/caioax) or [Ko-fi](https://ko-fi.com/caioax).
+
 ## License
 
 [GPL-3.0](LICENSE), same as lyne-dots.
